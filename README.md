@@ -1,0 +1,88 @@
+# Soluciones Automotrices — código Python del diagrama de clases
+
+## Estructura
+
+```
+SolucionesAutomotrices_codigo/
+├── main.py                 # demostración en consola del flujo completo (cita → factura)
+├── app.py                  # interfaz gráfica: 2 ventanas (Tkinter)
+├── interfaz/               # ventanas; solo usan métodos públicos de las clases
+│   ├── ventana_login.py    # ventana 1: inicio de sesión
+│   ├── ventana_principal.py# ventana 2: panel del taller (pestañas según rol)
+│   ├── datos_demo.py       # usuarios, vehículos y repuestos de ejemplo
+│   └── estilos.py          # colores y estilos
+└── clases/                 # una clase por archivo
+    ├── __init__.py         # reúne las importaciones del paquete
+    ├── usuario.py          # clase base
+    ├── cliente.py          # hereda de Usuario
+    ├── administrador.py    # hereda de Usuario
+    ├── recepcionista.py    # hereda de Usuario
+    ├── mecanico.py         # hereda de Usuario
+    ├── vehiculo.py
+    ├── cita.py
+    ├── cotizacion.py
+    ├── detalle_cotizacion.py
+    ├── orden_trabajo.py
+    ├── detalle_repuesto.py
+    ├── repuesto.py
+    ├── factura.py
+    ├── estado_cita.py          # enumeración
+    ├── estado_cotizacion.py    # enumeración
+    ├── estado_orden.py         # enumeración
+    ├── estado_factura.py       # enumeración
+    └── tipo_item.py            # enumeración
+```
+
+## Cómo ejecutar
+
+Desde la carpeta `SolucionesAutomotrices_codigo` (Python 3.9 o superior):
+
+```
+python main.py      # flujo completo en la consola
+python app.py       # interfaz gráfica (2 ventanas)
+```
+
+Cuentas de prueba de la interfaz:
+
+| Correo | Contraseña | Rol | Qué ve |
+|---|---|---|---|
+| admin@taller.cl | admin123 | Administrador | Citas e Inventario (puede reponer stock) |
+| recepcion@taller.cl | recep123 | Recepcionista | Citas (agendar, confirmar, cancelar) |
+| mecanico@taller.cl | meca123 | Mecánico | Inventario en solo lectura |
+
+Si `python app.py` indica que falta `tkinter`, en Fedora se instala con
+`sudo dnf install python3-tkinter` y en Ubuntu con `sudo apt install python3-tk`
+(en Windows y macOS viene incluido con Python).
+
+## Del diagrama UML a Python
+
+| UML | Python | Ejemplo |
+|---|---|---|
+| `+` público | sin guion bajo | `iniciarSesion()` |
+| `-` privado | doble guion bajo | `self.__contrasena` |
+| `#` protegido | un guion bajo | `self._estado` |
+| `~` paquete | un guion bajo | `_descontarStock()` |
+
+Python no tiene visibilidad de paquete. Por eso `~` se escribe con un guion bajo:
+indica que solo deben usarlo las clases del paquete `clases`.
+
+| Tipo UML | Tipo Python |
+|---|---|
+| int | `int` |
+| String | `str` |
+| double | `float` |
+| Date | `datetime.date` |
+| Time | `datetime.time` |
+| bool | `bool` |
+| enumeraciones | clases que heredan de `enum.Enum` |
+
+Los nombres de atributos y métodos son los mismos del diagrama (en camelCase),
+para que se puedan comparar uno a uno.
+
+## Decisiones de implementación
+
+- **Herencia:** `Cliente`, `Administrador`, `Recepcionista` y `Mecanico` heredan de `Usuario` con `super().__init__(...)`.
+- **Asociaciones:** se guardan como referencias (por ejemplo, `Vehiculo._cliente` o `Cliente._vehiculos`). Llevan un guion bajo porque las actualizan otras clases del paquete.
+- **Composición:** `Cotizacion.agregarDetalle()` crea los `DetalleCotizacion` y `OrdenTrabajo.agregarRepuesto()` crea los `DetalleRepuesto`. Los detalles nunca se crean fuera de su "dueño".
+- **Propiedades (`@property`):** algunas clases exponen getters de solo lectura (por ejemplo, `Repuesto.stock`) para que otras clases lean un dato privado sin poder modificarlo. No son métodos del diagrama.
+- **Estados:** las citas, órdenes y facturas parten con estado `None` y lo toman al llamar a `agendar()`, `abrir()` o `generar()`. Las transiciones inválidas devuelven `False`.
