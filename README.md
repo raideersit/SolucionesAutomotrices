@@ -1,9 +1,51 @@
 # Soluciones Automotrices — código Python del diagrama de clases
 
+Sistema de gestión para taller automotriz (Programación Orientada a Objetos, Universidad de Los Lagos).
+
+## ▶ Cómo ejecutar
+
+Requisito: **Python 3.9 o superior**. No hay que instalar librerías.
+
+**1. Descargar el proyecto** (o usar *Code → Download ZIP* en GitHub y descomprimirlo):
+
+```bash
+git clone https://github.com/raideersit/SolucionesAutomotrices.git
+cd SolucionesAutomotrices
+```
+
+**2. Abrir la interfaz gráfica (2 ventanas):**
+
+```bash
+python3 app.py
+```
+
+**3. Ver el flujo completo en la consola (de la cita a la factura):**
+
+```bash
+python3 main.py
+```
+
+> En **Windows** se usa `python` en vez de `python3` (por ejemplo, `python app.py`).
+
+### Cuentas de prueba
+
+| Correo | Contraseña | Rol | Qué ve |
+|---|---|---|---|
+| admin@taller.cl | admin123 | Administrador (Alvaro Uribe) | Citas e Inventario (puede reponer stock) |
+| recepcion@taller.cl | recep123 | Recepcionista | Citas (agendar, confirmar, cancelar) |
+| mecanico@taller.cl | meca123 | Mecánico | Inventario en solo lectura |
+
+Si `app.py` indica que falta `tkinter`: en Fedora se instala con `sudo dnf install python3-tkinter`
+y en Ubuntu con `sudo apt install python3-tk` (en Windows y macOS viene incluido con Python).
+
+La interfaz usa un estilo clásico de Windows 9x hecho con Tkinter (tema `alt` de ttk,
+paleta gris plata, bordes en relieve, selección azul marino y fuente MS Sans Serif o la
+más parecida instalada), sin animaciones ni transparencias.
+
 ## Estructura
 
 ```
-SolucionesAutomotrices_codigo/
+SolucionesAutomotrices/
 ├── main.py                 # demostración en consola del flujo completo (cita → factura)
 ├── app.py                  # interfaz gráfica: 2 ventanas (Tkinter)
 ├── interfaz/               # ventanas; solo usan métodos públicos de las clases
@@ -32,31 +74,6 @@ SolucionesAutomotrices_codigo/
     ├── estado_factura.py       # enumeración
     └── tipo_item.py            # enumeración
 ```
-
-## Cómo ejecutar
-
-Desde la carpeta `SolucionesAutomotrices_codigo` (Python 3.9 o superior):
-
-```
-python main.py      # flujo completo en la consola
-python app.py       # interfaz gráfica (2 ventanas)
-```
-
-La interfaz usa un estilo clásico de Windows 9x hecho con Tkinter (tema `alt` de ttk,
-paleta gris plata, bordes en relieve, selección azul marino y fuente MS Sans Serif o la
-más parecida instalada), sin animaciones ni transparencias.
-
-Cuentas de prueba de la interfaz:
-
-| Correo | Contraseña | Rol | Qué ve |
-|---|---|---|---|
-| admin@taller.cl | admin123 | Administrador | Citas e Inventario (puede reponer stock) |
-| recepcion@taller.cl | recep123 | Recepcionista | Citas (agendar, confirmar, cancelar) |
-| mecanico@taller.cl | meca123 | Mecánico | Inventario en solo lectura |
-
-Si `python app.py` indica que falta `tkinter`, en Fedora se instala con
-`sudo dnf install python3-tkinter` y en Ubuntu con `sudo apt install python3-tk`
-(en Windows y macOS viene incluido con Python).
 
 ## Del diagrama UML a Python
 
