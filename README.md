@@ -31,9 +31,16 @@ python3 main.py
 
 | Correo | Contraseña | Rol | Qué ve |
 |---|---|---|---|
-| admin@taller.cl | admin123 | Administrador (Alvaro Uribe) | Citas e Inventario (puede reponer stock) |
-| recepcion@taller.cl | recep123 | Recepcionista | Citas (agendar, confirmar, cancelar) |
+| admin@taller.cl | admin123 | Administrador (Alvaro Uribe) | Clientes y vehículos, Citas e Inventario (puede reponer stock) |
+| recepcion@taller.cl | recep123 | Recepcionista | Clientes y vehículos, y Citas (agendar, confirmar, cancelar) |
 | mecanico@taller.cl | meca123 | Mecánico | Inventario en solo lectura |
+
+### Probar el proceso desde cero
+
+1. Entrar como recepcionista o administrador.
+2. Pestaña **Clientes y vehículos** → paso 1: escribir los datos de un cliente nuevo y pulsar *Registrar cliente*.
+3. Paso 2: el cliente nuevo queda elegido como dueño; escribir los datos del vehículo y pulsar *Registrar vehículo*.
+4. Pestaña **Citas**: el vehículo nuevo ya aparece elegido; completar fecha, hora y motivo y pulsar *Agendar cita*.
 
 Si `app.py` indica que falta `tkinter`: en Fedora se instala con `sudo dnf install python3-tkinter`
 y en Ubuntu con `sudo apt install python3-tk` (en Windows y macOS viene incluido con Python).

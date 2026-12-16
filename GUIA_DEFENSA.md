@@ -93,10 +93,13 @@ EstadoOrden("PAGADA")            # ValueError: no es un estado válido de una or
 **Interfaz gráfica (2 ventanas):** `python app.py`
 
 1. Ingresar mal la contraseña → "Correo o contraseña incorrectos" (lo decide `Usuario.iniciarSesion()`).
-2. Entrar como `recepcion@taller.cl / recep123` → solo aparece la pestaña **Citas**.
+2. Entrar como `recepcion@taller.cl / recep123` → aparecen **Clientes y vehículos** y **Citas**.
+   En **Clientes y vehículos**, registrar un cliente nuevo (`Recepcionista.registrarCliente()`) y luego su
+   vehículo (`Vehiculo.registrar()`, que rechaza un año menor a 1900). El vehículo nuevo queda elegido
+   en la pestaña Citas, listo para agendarle una cita: es el proceso completo desde cero.
 3. Agendar una cita a las **10:30** del día siguiente → se rechaza, porque se cruza con la de 10:00 (`Cita.validarDisponibilidad()`).
 4. Agendarla a las **11:00** → aparece en la agenda como AGENDADA. Seleccionarla y pulsar **Confirmar** → queda CONFIRMADA. Pulsar **Cancelar** en otra → queda CANCELADA y su horario se libera.
-5. **Cerrar sesión** (`Usuario.cerrarSesion()`) y entrar como `admin@taller.cl / admin123` → aparecen **Citas** e **Inventario**. Las pastillas de freno salen en rojo (`Repuesto.alertarStockBajo()`); al reponer stock (`Administrador.gestionarInventario()`) la alerta desaparece.
+5. **Cerrar sesión** (`Usuario.cerrarSesion()`) y entrar como `admin@taller.cl / admin123` → aparecen además **Inventario**. Las pastillas de freno salen en rojo (`Repuesto.alertarStockBajo()`); al reponer stock (`Administrador.gestionarInventario()`) la alerta desaparece.
 6. Entrar como `mecanico@taller.cl / meca123` → solo **Inventario**, sin botón para reponer: es el **control de acceso por rol**.
 
 Qué decir de la interfaz: está en la carpeta `interfaz/`, separada de `clases/`. Las ventanas no

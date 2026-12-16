@@ -20,7 +20,7 @@ def formatoPesos(monto: float) -> str:
 
 def crearDatosDemo() -> dict:
     """Crea los objetos de ejemplo y los devuelve en un diccionario con las
-    claves: usuarios, recepcionista, vehiculos, repuestos y citas."""
+    claves: usuarios, recepcionista, clientes, vehiculos, repuestos y citas."""
     admin = Administrador(1, "Alvaro", "Uribe", "11.111.111-1", "admin@taller.cl",
                           "+56911111111", "admin123", "Jefe de taller")
     recep = Recepcionista(2, "Pedro", "Soto", "22.222.222-2", "recepcion@taller.cl",
@@ -34,6 +34,11 @@ def crearDatosDemo() -> dict:
     recep.registrarCliente(camila)
     recep.registrarCliente(jorge)
     usuarios: list[Usuario] = [admin, recep, meca, camila, jorge]
+    # Clientes con el texto que se muestra en las listas (nombre · RUT).
+    clientes: list[tuple[Cliente, str]] = [
+        (camila, "Camila Muñoz · 44.444.444-4"),
+        (jorge, "Jorge Pérez · 55.555.555-5"),
+    ]
 
     # (id, patente, marca, modelo, año, color, tipo, km, motor, chasis, dueño)
     filasVehiculos = [
@@ -65,5 +70,5 @@ def crearDatosDemo() -> dict:
     citas = [{"cita": citaInicial, "patente": "ABCD12", "fecha": manana, "hora": time(10, 0),
               "duracion": 60, "motivo": "Mantención 90.000 km"}]
 
-    return {"usuarios": usuarios, "recepcionista": recep, "vehiculos": vehiculos,
-            "repuestos": repuestos, "citas": citas}
+    return {"usuarios": usuarios, "recepcionista": recep, "clientes": clientes,
+            "vehiculos": vehiculos, "repuestos": repuestos, "citas": citas}
