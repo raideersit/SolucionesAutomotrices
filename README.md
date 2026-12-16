@@ -32,8 +32,10 @@ python3 main.py
 | Correo | Contraseña | Rol | Qué ve |
 |---|---|---|---|
 | admin@taller.cl | admin123 | Administrador (Alvaro Uribe) | Clientes y vehículos, Citas e Inventario (puede reponer stock) |
-| recepcion@taller.cl | recep123 | Recepcionista | Clientes y vehículos, y Citas (agendar, confirmar, cancelar) |
-| mecanico@taller.cl | meca123 | Mecánico | Inventario en solo lectura |
+| recepcion@taller.cl | recep123 | Recepcionista (Kevin Márquez) | Clientes y vehículos, y Citas (agendar, confirmar, cancelar) |
+| mecanico@taller.cl | meca123 | Mecánico (Benjamín Roa) | Inventario en solo lectura |
+
+Los clientes de ejemplo son Joaquín Soto, Leonardo Meza y Lucas Zúñiga, cada uno con un vehículo.
 
 ### Probar el proceso desde cero
 

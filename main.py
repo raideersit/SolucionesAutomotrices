@@ -19,13 +19,13 @@ def main() -> None:
     titulo("1. Usuarios del sistema")
     admin = Administrador(1, "Alvaro", "Uribe", "11.111.111-1", "admin@taller.cl",
                           "+56911111111", "admin123", "Jefe de taller")
-    recep = Recepcionista(2, "Pedro", "Soto", "22.222.222-2", "pedro@taller.cl",
+    recep = Recepcionista(2, "Kevin", "Márquez", "22.222.222-2", "recepcion@taller.cl",
                           "+56922222222", "recep123", "Mañana")
-    meca = Mecanico(3, "Luis", "Vera", "33.333.333-3", "luis@taller.cl",
+    meca = Mecanico(3, "Benjamín", "Roa", "33.333.333-3", "mecanico@taller.cl",
                     "+56933333333", "meca123", "Motor")
-    cliente = Cliente(4, "Camila", "Muñoz", "44.444.444-4", "camila@correo.cl",
+    cliente = Cliente(4, "Joaquín", "Soto", "44.444.444-4", "joaquin@correo.cl",
                       "+56944444444", "cliente123", "Av. Alemania 123, Osorno")
-    print("Recepcionista inicia sesión:", recep.iniciarSesion("pedro@taller.cl", "recep123"))
+    print("Recepcionista inicia sesión:", recep.iniciarSesion("recepcion@taller.cl", "recep123"))
     print("Cliente registrado:", recep.registrarCliente(cliente))
 
     titulo("2. Vehículo del cliente")
@@ -81,7 +81,7 @@ def main() -> None:
     print("Stock del filtro tras reponer:", filtro.stock)
     print("Kilometraje menor al actual aceptado:", auto.actualizarKilometraje(80000))
     admin.gestionarUsuarios(meca, activar=False)
-    print("Mecánico desactivado puede ingresar:", meca.iniciarSesion("luis@taller.cl", "meca123"))
+    print("Mecánico desactivado puede ingresar:", meca.iniciarSesion("mecanico@taller.cl", "meca123"))
 
 
 if __name__ == "__main__":

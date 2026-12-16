@@ -23,28 +23,32 @@ def crearDatosDemo() -> dict:
     claves: usuarios, recepcionista, clientes, vehiculos, repuestos y citas."""
     admin = Administrador(1, "Alvaro", "Uribe", "11.111.111-1", "admin@taller.cl",
                           "+56911111111", "admin123", "Jefe de taller")
-    recep = Recepcionista(2, "Pedro", "Soto", "22.222.222-2", "recepcion@taller.cl",
+    # Integrantes del grupo como usuarios de prueba (Alvaro Uribe es el administrador).
+    recep = Recepcionista(2, "Kevin", "Márquez", "22.222.222-2", "recepcion@taller.cl",
                           "+56922222222", "recep123", "Mañana")
-    meca = Mecanico(3, "Luis", "Vera", "33.333.333-3", "mecanico@taller.cl",
+    meca = Mecanico(3, "Benjamín", "Roa", "33.333.333-3", "mecanico@taller.cl",
                     "+56933333333", "meca123", "Motor")
-    camila = Cliente(4, "Camila", "Muñoz", "44.444.444-4", "camila@correo.cl",
-                     "+56944444444", "cliente123", "Av. Alemania 123, Osorno")
-    jorge = Cliente(5, "Jorge", "Pérez", "55.555.555-5", "jorge@correo.cl",
-                    "+56955555555", "cliente123", "Los Carrera 456, Osorno")
-    recep.registrarCliente(camila)
-    recep.registrarCliente(jorge)
-    usuarios: list[Usuario] = [admin, recep, meca, camila, jorge]
+    joaquin = Cliente(4, "Joaquín", "Soto", "44.444.444-4", "joaquin@correo.cl",
+                      "+56944444444", "cliente123", "Av. Alemania 123, Osorno")
+    leonardo = Cliente(5, "Leonardo", "Meza", "55.555.555-5", "leonardo@correo.cl",
+                       "+56955555555", "cliente123", "Los Carrera 456, Osorno")
+    lucas = Cliente(6, "Lucas", "Zúñiga", "66.666.666-6", "lucas@correo.cl",
+                    "+56966666666", "cliente123", "Bulnes 789, Osorno")
+    for cliente in (joaquin, leonardo, lucas):
+        recep.registrarCliente(cliente)
+    usuarios: list[Usuario] = [admin, recep, meca, joaquin, leonardo, lucas]
     # Clientes con el texto que se muestra en las listas (nombre · RUT).
     clientes: list[tuple[Cliente, str]] = [
-        (camila, "Camila Muñoz · 44.444.444-4"),
-        (jorge, "Jorge Pérez · 55.555.555-5"),
+        (joaquin, "Joaquín Soto · 44.444.444-4"),
+        (leonardo, "Leonardo Meza · 55.555.555-5"),
+        (lucas, "Lucas Zúñiga · 66.666.666-6"),
     ]
 
     # (id, patente, marca, modelo, año, color, tipo, km, motor, chasis, dueño)
     filasVehiculos = [
-        (1, "ABCD12", "Toyota", "Yaris", 2019, "Rojo", "Sedán", 85000, "MTR-001", "CHS-001", camila),
-        (2, "EFGH34", "Kia", "Rio", 2021, "Blanco", "Hatchback", 40000, "MTR-002", "CHS-002", camila),
-        (3, "JKLM56", "Chevrolet", "Sail", 2018, "Gris", "Sedán", 120000, "MTR-003", "CHS-003", jorge),
+        (1, "ABCD12", "Toyota", "Yaris", 2019, "Rojo", "Sedán", 85000, "MTR-001", "CHS-001", joaquin),
+        (2, "EFGH34", "Kia", "Rio", 2021, "Blanco", "Hatchback", 40000, "MTR-002", "CHS-002", leonardo),
+        (3, "JKLM56", "Chevrolet", "Sail", 2018, "Gris", "Sedán", 120000, "MTR-003", "CHS-003", lucas),
     ]
     vehiculos: list[tuple[Vehiculo, str]] = []
     for fila in filasVehiculos:
