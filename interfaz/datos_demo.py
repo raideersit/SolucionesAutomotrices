@@ -21,8 +21,8 @@ def formatoPesos(monto: float) -> str:
 def crearDatosDemo() -> dict:
     """Crea los objetos de ejemplo y los devuelve en un diccionario con las
     claves: usuarios, recepcionista, vehiculos, repuestos y citas."""
-    admin = Administrador(1, "Ana", "Rojas", "11.111.111-1", "admin@taller.cl",
-                          "+56911111111", "admin123", "Jefa de taller")
+    admin = Administrador(1, "Alvaro", "Uribe", "11.111.111-1", "admin@taller.cl",
+                          "+56911111111", "admin123", "Jefe de taller")
     recep = Recepcionista(2, "Pedro", "Soto", "22.222.222-2", "recepcion@taller.cl",
                           "+56922222222", "recep123", "Mañana")
     meca = Mecanico(3, "Luis", "Vera", "33.333.333-3", "mecanico@taller.cl",

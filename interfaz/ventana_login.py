@@ -1,4 +1,4 @@
-"""Ventana 1: inicio de sesión del sistema."""
+"""Ventana 1: inicio de sesión del sistema (cuadro de diálogo estilo Windows 9x)."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ from tkinter import ttk
 
 from clases import Cliente
 
-from .estilos import AZUL, aplicarEstilos
+from .estilos import aplicarEstilos
 from .ventana_principal import VentanaPrincipal
 
 
@@ -16,42 +16,50 @@ class VentanaLogin:
     Si el ingreso es correcto, oculta esta ventana y abre el panel del taller."""
 
     def __init__(self, raiz: tk.Tk, datos: dict) -> None:
-        """Construye la ventana con los campos de correo y contraseña."""
+        """Construye el cuadro de diálogo: título, campos, botones Aceptar y
+        Cancelar, y el recuadro con las cuentas de prueba."""
         self.raiz = raiz
         self.datos = datos
         aplicarEstilos(raiz)
-        raiz.title("Soluciones Automotrices · Inicio de sesión")
-        raiz.geometry("440x480")
+        raiz.title("Inicio de sesión - Soluciones Automotrices")
+        raiz.geometry("430x330")
         raiz.resizable(False, False)
 
-        # Encabezado azul con el nombre del sistema.
-        encabezado = tk.Frame(raiz, bg=AZUL, height=90)
-        encabezado.pack(fill="x")
-        tk.Label(encabezado, text="Soluciones Automotrices", bg=AZUL, fg="white",
-                 font=("TkDefaultFont", 16, "bold")).pack(pady=(18, 0))
-        tk.Label(encabezado, text="Sistema de gestión para taller automotriz", bg=AZUL,
-                 fg="white").pack(pady=(2, 16))
-
-        # Formulario de acceso.
-        cuerpo = ttk.Frame(raiz, padding=24)
+        cuerpo = ttk.Frame(raiz, padding=12)
         cuerpo.pack(fill="both", expand=True)
-        ttk.Label(cuerpo, text="Correo").pack(anchor="w")
-        self.correo = ttk.Entry(cuerpo, width=40)
-        self.correo.pack(fill="x", pady=(2, 10))
-        ttk.Label(cuerpo, text="Contraseña").pack(anchor="w")
-        self.contrasena = ttk.Entry(cuerpo, width=40, show="•")
-        self.contrasena.pack(fill="x", pady=(2, 14))
-        ttk.Button(cuerpo, text="Ingresar", style="Primario.TButton",
-                   command=self.ingresar).pack(fill="x")
-        self.mensaje = ttk.Label(cuerpo, text="", foreground="#B3261E")
-        self.mensaje.pack(pady=(10, 0))
 
-        # Cuentas de prueba para la demostración.
-        ttk.Label(cuerpo, style="Nota.TLabel", justify="left",
-                  text="Cuentas de prueba:\n"
-                       "admin@taller.cl / admin123  (Administrador)\n"
+        # Título y separador en relieve.
+        ttk.Label(cuerpo, text="Soluciones Automotrices", style="Titulo.TLabel").grid(
+            row=0, column=0, columnspan=3, sticky="w")
+        ttk.Label(cuerpo, text="Escriba su correo y contraseña para ingresar al sistema.").grid(
+            row=1, column=0, columnspan=3, sticky="w", pady=(2, 8))
+        ttk.Separator(cuerpo).grid(row=2, column=0, columnspan=3, sticky="ew", pady=(0, 10))
+
+        # Campos: etiqueta a la izquierda y campo a la derecha, como en Windows 9x.
+        ttk.Label(cuerpo, text="Correo:").grid(row=3, column=0, sticky="w", pady=3)
+        self.correo = ttk.Entry(cuerpo, width=30)
+        self.correo.grid(row=3, column=1, sticky="ew", pady=3, padx=(8, 8))
+        ttk.Label(cuerpo, text="Contraseña:").grid(row=4, column=0, sticky="w", pady=3)
+        self.contrasena = ttk.Entry(cuerpo, width=30, show="*")
+        self.contrasena.grid(row=4, column=1, sticky="ew", pady=3, padx=(8, 8))
+
+        # Botones a la derecha. default="active" dibuja el borde grueso del botón predeterminado.
+        ttk.Button(cuerpo, text="Aceptar", default="active", width=10,
+                   command=self.ingresar).grid(row=3, column=2, sticky="ew", pady=3)
+        ttk.Button(cuerpo, text="Cancelar", width=10,
+                   command=raiz.destroy).grid(row=4, column=2, sticky="ew", pady=3)
+
+        self.mensaje = ttk.Label(cuerpo, text="", foreground="#C00000")
+        self.mensaje.grid(row=5, column=0, columnspan=3, sticky="w", pady=(8, 4))
+
+        # Recuadro con las cuentas de prueba para la demostración.
+        cuentas = ttk.LabelFrame(cuerpo, text="Cuentas de prueba", padding=8)
+        cuentas.grid(row=6, column=0, columnspan=3, sticky="ew")
+        ttk.Label(cuentas, style="Nota.TLabel", justify="left",
+                  text="admin@taller.cl / admin123  (Administrador)\n"
                        "recepcion@taller.cl / recep123  (Recepcionista)\n"
-                       "mecanico@taller.cl / meca123  (Mecánico)").pack(anchor="w", pady=(10, 0))
+                       "mecanico@taller.cl / meca123  (Mecánico)").pack(anchor="w")
+        cuerpo.columnconfigure(1, weight=1)
 
         # Función anónima (lambda): al presionar Enter se llama a ingresar().
         raiz.bind("<Return>", lambda _evento: self.ingresar())

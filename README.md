@@ -42,6 +42,10 @@ python main.py      # flujo completo en la consola
 python app.py       # interfaz gráfica (2 ventanas)
 ```
 
+La interfaz usa un estilo clásico de Windows 9x hecho con Tkinter (tema `alt` de ttk,
+paleta gris plata, bordes en relieve, selección azul marino y fuente MS Sans Serif o la
+más parecida instalada), sin animaciones ni transparencias.
+
 Cuentas de prueba de la interfaz:
 
 | Correo | Contraseña | Rol | Qué ve |

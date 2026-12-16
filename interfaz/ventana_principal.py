@@ -4,18 +4,18 @@ from __future__ import annotations
 
 import tkinter as tk
 from datetime import date, datetime, timedelta
-from tkinter import ttk
+from tkinter import messagebox, ttk
 from typing import Callable, Optional
 
 from clases import Administrador, EstadoCita, Mecanico, Recepcionista, Usuario
 
 from .datos_demo import formatoPesos
-from .estilos import AZUL, FONDO_ALERTA
+from .estilos import AMARILLO_AVISO, GRIS_OSCURO
 
 NOMBRES_ROL = {"Administrador": "Administrador", "Recepcionista": "Recepcionista",
                "Mecanico": "Mecánico"}
-COLOR_OK = "#1B6E20"
-COLOR_ERROR = "#B3261E"
+COLOR_OK = "#008000"      # verde de la paleta de Windows 9x
+COLOR_ERROR = "#C00000"   # rojo oscuro
 
 
 class VentanaPrincipal:
@@ -26,35 +26,51 @@ class VentanaPrincipal:
 
     def __init__(self, ventana: tk.Toplevel, usuario: Usuario, datos: dict,
                  alCerrarSesion: Callable[[], None]) -> None:
-        """Construye el encabezado con el usuario conectado y las pestañas que
-        le corresponden según su rol."""
+        """Construye la ventana al estilo Windows 9x: barra de menús, fila con el
+        usuario conectado, pestañas según el rol y barra de estado inferior."""
         self.ventana = ventana
         self.usuario = usuario
         self.datos = datos
         self.alCerrarSesion = alCerrarSesion
-        ventana.title("Soluciones Automotrices · Panel del taller")
-        ventana.geometry("1060x700")
-        ventana.minsize(980, 680)
+        ventana.title("Panel del taller - Soluciones Automotrices")
+        ventana.geometry("1020x640")
+        ventana.minsize(960, 620)
         ventana.protocol("WM_DELETE_WINDOW", self.salir)  # la X cierra la aplicación
-
-        # Encabezado: usuario conectado y botón para cerrar sesión.
         rol = NOMBRES_ROL[type(usuario).__name__]
-        encabezado = tk.Frame(ventana, bg=AZUL)
-        encabezado.pack(fill="x")
-        tk.Label(encabezado, text="Soluciones Automotrices", bg=AZUL, fg="white",
-                 font=("TkDefaultFont", 14, "bold")).pack(side="left", padx=16, pady=12)
-        ttk.Button(encabezado, text="Cerrar sesión",
-                   command=self.cerrarSesion).pack(side="right", padx=16)
-        tk.Label(encabezado, text=f"{usuario.nombreCompleto} · {rol}", bg=AZUL,
-                 fg="white").pack(side="right")
+
+        # Barra de menús clásica: Archivo y Ayuda.
+        menu = tk.Menu(ventana)
+        archivo = tk.Menu(menu)
+        archivo.add_command(label="Cerrar sesión", command=self.cerrarSesion)
+        archivo.add_separator()
+        archivo.add_command(label="Salir", command=self.salir)
+        menu.add_cascade(label="Archivo", menu=archivo)
+        ayuda = tk.Menu(menu)
+        ayuda.add_command(label="Acerca de...", command=self.acercaDe)
+        menu.add_cascade(label="Ayuda", menu=ayuda)
+        ventana.configure(menu=menu)
+
+        # Fila superior: usuario conectado y botón para cerrar sesión.
+        superior = ttk.Frame(ventana, padding=(8, 6))
+        superior.pack(fill="x")
+        ttk.Label(superior, text=f"Usuario conectado: {usuario.nombreCompleto} ({rol})").pack(side="left")
+        ttk.Button(superior, text="Cerrar sesión", command=self.cerrarSesion).pack(side="right")
+        ttk.Separator(ventana).pack(fill="x")
+
+        # Barra de estado inferior (panel hundido), como en las ventanas de Windows 9x.
+        estado = ttk.Frame(ventana, padding=(2, 2))
+        estado.pack(side="bottom", fill="x")
+        ttk.Label(estado, text="Listo", style="Estado.TLabel").pack(side="left", fill="x", expand=True)
+        ttk.Label(estado, text=f"{rol}: {usuario.nombreCompleto}", style="Estado.TLabel").pack(side="left", padx=(2, 0))
+        ttk.Label(estado, text=date.today().strftime("%d-%m-%Y"), style="Estado.TLabel").pack(side="left", padx=(2, 0))
 
         # Pestañas según el rol del usuario.
-        pestanas = ttk.Notebook(ventana)
-        pestanas.pack(fill="both", expand=True, padx=12, pady=12)
+        self.pestanas = ttk.Notebook(ventana)
+        self.pestanas.pack(fill="both", expand=True, padx=8, pady=8)
         if isinstance(usuario, (Recepcionista, Administrador)):
-            self.crearPestanaCitas(pestanas)
+            self.crearPestanaCitas(self.pestanas)
         if isinstance(usuario, (Administrador, Mecanico)):
-            self.crearPestanaInventario(pestanas, puedeReponer=isinstance(usuario, Administrador))
+            self.crearPestanaInventario(self.pestanas, puedeReponer=isinstance(usuario, Administrador))
 
     # ------------------------------------------------------------------
     # Pestaña Citas
@@ -69,7 +85,7 @@ class VentanaPrincipal:
         formulario = ttk.LabelFrame(marco, text="Agendar nueva cita", padding=12)
         formulario.pack(side="left", fill="y", padx=(0, 12))
         self.vehiculo = self._campoCombo(formulario, "Vehículo",
-                                         [d for _v, d in self.datos["vehiculos"]], ancho=34)
+                                         [d for _v, d in self.datos["vehiculos"]], ancho=42)
         self.fecha = self._campoTexto(formulario, "Fecha (AAAA-MM-DD)",
                                       (date.today() + timedelta(days=1)).isoformat())
         self.hora = self._campoTexto(formulario, "Hora (HH:MM)", "11:00")
@@ -82,7 +98,7 @@ class VentanaPrincipal:
                                      ["Mantención", "Diagnóstico", "Reparación", "Revisión técnica"])
         self.canal = self._campoCombo(formulario, "Canal de reserva",
                                       ["Teléfono", "Presencial", "WhatsApp", "Web"])
-        ttk.Button(formulario, text="Agendar cita", style="Primario.TButton",
+        ttk.Button(formulario, text="Agendar cita", default="active",
                    command=self.agendar).pack(fill="x", pady=(6, 0))
         self.mensajeCitas = ttk.Label(formulario, text="", wraplength=260)
         self.mensajeCitas.pack(anchor="w", pady=(10, 0))
@@ -94,7 +110,7 @@ class VentanaPrincipal:
         titulos = ("ID", "Patente", "Fecha", "Hora", "Duración", "Motivo", "Estado")
         anchos = (35, 75, 90, 55, 75, 165, 105)
         self.tablaCitas = self._crearTabla(agenda, columnas, titulos, anchos)
-        self.tablaCitas.tag_configure("cancelada", foreground="#888888")
+        self.tablaCitas.tag_configure("cancelada", foreground=GRIS_OSCURO)
         botones = ttk.Frame(agenda)
         botones.pack(fill="x", pady=(8, 0))
         ttk.Button(botones, text="Confirmar cita", command=self.confirmarCita).pack(side="left")
@@ -191,7 +207,7 @@ class VentanaPrincipal:
         titulos = ("Código", "Nombre", "Precio", "Stock", "Estado")
         anchos = (80, 260, 110, 70, 120)
         self.tablaInventario = self._crearTabla(marco, columnas, titulos, anchos)
-        self.tablaInventario.tag_configure("bajo", background=FONDO_ALERTA)
+        self.tablaInventario.tag_configure("bajo", background=AMARILLO_AVISO, foreground=COLOR_ERROR)
 
         controles = ttk.Frame(marco)
         controles.pack(fill="x", pady=(10, 0))
@@ -201,7 +217,7 @@ class VentanaPrincipal:
             self.cantidad.set("5")
             self.cantidad.pack(side="left", padx=6)
             ttk.Button(controles, text="Reponer stock del repuesto seleccionado",
-                       style="Primario.TButton", command=self.reponer).pack(side="left")
+                       default="active", command=self.reponer).pack(side="left")
         else:
             ttk.Label(controles, style="Nota.TLabel",
                       text="Solo lectura: el administrador es quien repone el stock.").pack(side="left")
@@ -254,8 +270,15 @@ class VentanaPrincipal:
         self.alCerrarSesion()
 
     def salir(self) -> None:
-        """Cierra toda la aplicación (se usa al presionar la X de la ventana)."""
+        """Cierra toda la aplicación (menú Archivo > Salir o la X de la ventana)."""
         self.ventana.master.destroy()
+
+    def acercaDe(self) -> None:
+        """Muestra el cuadro "Acerca de" (menú Ayuda) con el nombre del sistema."""
+        messagebox.showinfo("Acerca de Soluciones Automotrices",
+                            "Soluciones Automotrices\nSistema de gestión para taller automotriz\n\n"
+                            "Programación Orientada a Objetos - Universidad de Los Lagos",
+                            parent=self.ventana)
 
     def _campoTexto(self, padre: ttk.Frame, etiqueta: str, valor: str) -> ttk.Entry:
         """Crea una etiqueta y un campo de texto con un valor inicial; devuelve el campo."""

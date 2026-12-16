@@ -17,8 +17,8 @@ def titulo(texto: str) -> None:
 def main() -> None:
     """Ejecuta paso a paso el flujo de atención de un taller automotriz."""
     titulo("1. Usuarios del sistema")
-    admin = Administrador(1, "Ana", "Rojas", "11.111.111-1", "ana@taller.cl",
-                          "+56911111111", "admin123", "Jefa de taller")
+    admin = Administrador(1, "Alvaro", "Uribe", "11.111.111-1", "admin@taller.cl",
+                          "+56911111111", "admin123", "Jefe de taller")
     recep = Recepcionista(2, "Pedro", "Soto", "22.222.222-2", "pedro@taller.cl",
                           "+56922222222", "recep123", "Mañana")
     meca = Mecanico(3, "Luis", "Vera", "33.333.333-3", "luis@taller.cl",
