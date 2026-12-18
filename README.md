@@ -2,7 +2,7 @@
 
 Sistema de gestión para taller automotriz (Programación Orientada a Objetos, Universidad de Los Lagos).
 
-## ▶ Cómo ejecutar
+## // Cómo ejecutar //
 
 Requisito: **Python 3.9 o superior**. No hay que instalar librerías.
 
